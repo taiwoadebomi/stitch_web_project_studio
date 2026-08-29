@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WebIDE Pro - Build &amp; Utilities</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#9fcaff",
+                        "secondary-container": "#13a38b",
+                        "surface-container-lowest": "#0e0e0e",
+                        "primary-fixed": "#d1e4ff",
+                        "surface-dim": "#131313",
+                        "on-secondary": "#00382e",
+                        "outline": "#8a919d",
+                        "on-surface-variant": "#c0c7d3",
+                      "outline-variant": "#404751",
+                        "primary-fixed-dim": "#9fcaff",
+                        "on-secondary-fixed": "#00201a",
+                        "inverse-primary": "#0061a4",
+                        "surface-container-highest": "#353535",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-primary-container": "#ffffff",
+                        "on-primary-fixed-variant": "#00497d",
+                        "on-surface": "#e5e2e1",
+                        "inverse-surface": "#e5e2e1",
+                        "on-secondary-container": "#003028",
+                        "on-secondary-fixed-variant": "#005144",
+                        "secondary-fixed-dim": "#61dac1",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-container": "#a06952",
+                        "background": "#131313",
+                        "secondary-fixed": "#80f7dc",
+                        "surface-variant": "#353535",
+                        "surface-container-low": "#1b1b1c",
+                        "tertiary-fixed-dim": "#fab79d",
+                        "on-tertiary-fixed-variant": "#693b27",
+                        "error-container": "#93000a",
+                        "tertiary": "#fab79d",
+                        "primary-container": "#007acc",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-bright": "#393939",
+                        "on-tertiary": "#4e2513",
+                        "on-tertiary-fixed": "#341103",
+                        "on-tertiary-container": "#ffffff",
+                        "surface": "#131313",
+                        "inverse-on-surface": "#303030",
+                        "on-error": "#690005",
+                        "secondary": "#61dac1",
+                        "surface-tint": "#9fcaff",
+                        "surface-container": "#202020",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed": "#001d36",
+                        "on-background": "#e5e2e1",
+                        "on-primary": "#003258"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-padding": "12px",
+                        "item-gap": "4px",
+                        "sidebar-width": "260px",
+                        "gutter": "8px",
+                        "unit": "4px",
+                        "activity-bar-width": "48px"
+                    },
+                    "fontFamily": {
+                        "code-sm": ["JetBrains Mono"],
+                        "code-main": ["JetBrains Mono"],
+                        "ui-body": ["Inter"],
+                        "ui-label": ["Inter"],
+                        "ui-header-mobile": ["Inter"],
+                        "ui-header": ["Inter"]
+                    },
+                    "fontSize": {
+                        "code-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "code-main": ["14px", { "lineHeight": "21px", "fontWeight": "400" }],
+                        "ui-body": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "ui-label": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "ui-header-mobile": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "ui-header": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #1E1E1E; }
+        .editor-bg { background-color: #1E1E1E; }
+        .sidebar-bg { background-color: #252526; }
+        .panel-bg { background-color: #2D2D2D; }
+        .accent-border { border-color: #007ACC; }
+        .btn-primary { background-color: #007ACC; color: white; border-radius: 4px; }
+        .btn-primary:hover { opacity: 0.9; }
+        .toggle-checkbox:checked { right: 0; border-color: #007ACC; }
+        .toggle-checkbox:checked + .toggle-label { background-color: #007ACC; }
+    </style>
+</head>
+<body class="text-on-surface h-screen flex flex-col overflow-hidden bg-background">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between px-container-padding w-full h-12 bg-surface-dim dark:bg-surface-dim border-b border-outline-variant transition-all duration-100 ease-in-out shrink-0">
+<div class="flex items-center gap-4">
+<span class="font-ui-header text-ui-header font-bold text-primary">WebIDE Pro</span>
+<nav class="hidden md:flex items-center">
+<a class="px-3 py-1.5 text-on-surface-variant hover:bg-surface-container-highest font-ui-label text-ui-label rounded" href="#">main.js</a>
+<a class="px-3 py-1.5 text-on-surface-variant hover:bg-surface-container-highest font-ui-label text-ui-label rounded" href="#">styles.css</a>
+<a class="px-3 py-1.5 border-t-2 border-primary bg-surface-container text-on-surface font-ui-label text-ui-label rounded-t" href="#">index.html</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors p-1">
+<span class="material-symbols-outlined text-[18px]">publish</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors p-1">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+</button>
+<button class="bg-surface-variant text-on-surface px-3 py-1 font-ui-label text-ui-label rounded hover:bg-surface-bright">Preview</button>
+<button class="btn-primary px-3 py-1 font-ui-label text-ui-label flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">play_arrow</span> Run
+            </button>
+<img alt="User Profile" class="w-6 h-6 rounded-full ml-2 object-cover" data-alt="A small circular avatar placeholder image for a generic user profile, minimalist and clean design, suitable for a dark theme UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGbDrpNKpjRhqHiVMyXYpeUFGxFjmbg_3Qz1oIDHRJTfHPc3Qc0JKVvbL7cZhivAL0LedGcB4eqKLp6Kzk4pLbbZ7Azg4hRG8UbHMFyhOs7PGwZxgSXS0Afz4PclhzVetdBVU0LF5CQz3rII7eYaen8vl78VQbv1JKtWv33Uihrn6VOvKznEuw2xMhZ3Dwdf4MfEluOvJ5AuaSNAZpkqDvkxqsBdohqnr-b3eBVrZokFRcv4CDtGJUIA"/>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- ActivityBar -->
+<div class="fixed left-0 top-0 h-full w-activity-bar-width flex flex-col items-center py-4 bg-surface-container-lowest dark:bg-surface-container-lowest border-r border-outline-variant z-10 pt-16">
+<nav class="flex flex-col gap-2 w-full">
+<a class="flex items-center justify-center h-12 w-full text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">folder</span>
+</a>
+<a class="flex items-center justify-center h-12 w-full text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">search</span>
+</a>
+<a class="flex items-center justify-center h-12 w-full text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">history</span>
+</a>
+<a class="flex items-center justify-center h-12 w-full text-primary border-l-2 border-primary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">build</span>
+</a>
+<a class="flex items-center justify-center h-12 w-full text-on-surface-variant hover:text-on-surface transition-colors mt-auto" href="#">
+<span class="material-symbols-outlined">settings</span>
+</a>
+</nav>
+</div>
+<!-- Main Content Area (Build & Utilities) -->
+<main class="flex-1 ml-[48px] editor-bg overflow-y-auto p-8 relative mb-6">
+<div class="max-w-4xl mx-auto">
+<h1 class="font-ui-header text-lg mb-2 text-on-surface font-semibold tracking-wide">Build &amp; Utilities</h1>
+<p class="font-ui-body text-on-surface-variant mb-8">Configure final build steps, obfuscate code, and manage deployment exports.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter mb-8">
+<!-- Code Obfuscation Panel -->
+<div class="panel-bg border border-outline-variant rounded p-6 flex flex-col relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-surface-container-high/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">security</span>
+<h2 class="font-ui-header text-base text-on-surface">Code Obfuscation</h2>
+</div>
+<div class="space-y-4 flex-1">
+<div class="flex items-center justify-between">
+<div>
+<label class="font-ui-label text-on-surface block">Rename Variables</label>
+<span class="font-ui-body text-on-surface-variant text-[10px]">Shorten and scramble variable names</span>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 border-surface-container appearance-none cursor-pointer z-10 transition-transform duration-200 checked:translate-x-full" id="toggle1" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-container-high cursor-pointer" for="toggle1"></label>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<label class="font-ui-label text-on-surface block">String Encryption</label>
+<span class="font-ui-body text-on-surface-variant text-[10px]">Encrypt literal strings to base64/hex</span>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 border-surface-container appearance-none cursor-pointer z-10 transition-transform duration-200" id="toggle2" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-container-high cursor-pointer" for="toggle2"></label>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<label class="font-ui-label text-on-surface block">Control Flow Flattening</label>
+<span class="font-ui-body text-on-surface-variant text-[10px]">Flatten code structure to deter analysis</span>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 border-surface-container appearance-none cursor-pointer z-10 transition-transform duration-200" id="toggle3" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-container-high cursor-pointer" for="toggle3"></label>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-outline-variant">
+<label class="font-ui-label text-on-surface block mb-2">Target Environment</label>
+<select class="w-full bg-surface-container-low border border-outline-variant text-on-surface font-code-sm rounded p-2 focus:border-primary focus:ring-0 focus:outline-none">
+<option>Browser</option>
+<option>Node.js</option>
+</select>
+</div>
+</div>
+<button class="w-full mt-6 btn-primary py-2 font-ui-label text-ui-label flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px]">memory</span> Obfuscate Code
+                        </button>
+</div>
+<!-- Export & Publish Panel -->
+<div class="flex flex-col gap-gutter">
+<!-- Export -->
+<div class="panel-bg border border-outline-variant rounded p-6 flex flex-col">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">folder_zip</span>
+<h2 class="font-ui-header text-base text-on-surface">Export Artifacts</h2>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-4">
+<button class="bg-surface-container-high hover:bg-surface-bright border border-outline-variant rounded p-4 flex flex-col items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">archive</span>
+<span class="font-ui-label text-on-surface">Source ZIP</span>
+</button>
+<button class="bg-surface-container-high hover:bg-surface-bright border border-outline-variant rounded p-4 flex flex-col items-center justify-center gap-2 transition-colors border-l-2 border-l-primary">
+<span class="material-symbols-outlined text-primary">package</span>
+<span class="font-ui-label text-on-surface">Production Build</span>
+</button>
+</div>
+</div>
+<!-- Publish -->
+<div class="panel-bg border border-outline-variant rounded p-6 flex-1 flex flex-col">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">cloud_upload</span>
+<h2 class="font-ui-header text-base text-on-surface">Publish</h2>
+</div>
+<div class="space-y-3 flex-1">
+<button class="w-full bg-surface-container-low border border-outline-variant hover:bg-surface-container-highest rounded p-3 flex items-center justify-between transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-[#171515] flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[18px]">code</span>
+</div>
+<div class="text-left">
+<div class="font-ui-label text-on-surface">Push to GitHub</div>
+<div class="font-ui-body text-on-surface-variant text-[10px]">main branch</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">chevron_right</span>
+</button>
+<button class="w-full bg-surface-container-low border border-outline-variant hover:bg-surface-container-highest rounded p-3 flex items-center justify-between transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-[#46E3B7] flex items-center justify-center">
+<span class="material-symbols-outlined text-[#0F172A] text-[18px]">public</span>
+</div>
+<div class="text-left">
+<div class="font-ui-label text-on-surface">Deploy to Render</div>
+<div class="font-ui-body text-on-surface-variant text-[10px]">Auto-deploy enabled</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Output Log Preview -->
+<div class="editor-bg border border-outline-variant rounded overflow-hidden mt-4">
+<div class="bg-surface-container-high px-4 py-2 border-b border-outline-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">terminal</span>
+<span class="font-ui-label text-on-surface text-[10px]">Build Output</span>
+</div>
+<div class="p-4 font-code-sm text-on-surface-variant h-32 overflow-y-auto">
+<div class="mb-1"><span class="text-[#61dac1]">&gt;</span> Initializing build environment...</div>
+<div class="mb-1"><span class="text-[#61dac1]">&gt;</span> Resolving dependencies... [OK]</div>
+<div class="mb-1 text-on-surface-variant opacity-50">Waiting for task execution...</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- StatusBar -->
+<footer class="fixed bottom-0 left-0 w-full z-50 flex justify-between items-center px-4 h-6 bg-primary dark:bg-primary">
+<div class="flex items-center px-2 gap-4 cursor-default">
+<span class="font-code-sm text-code-sm text-on-primary font-bold">v1.2.4 | main | Ln 12, Col 45</span>
+</div>
+<div class="flex items-center gap-4 cursor-default">
+<span class="font-code-sm text-code-sm text-on-primary opacity-80 hover:bg-primary-container px-1 rounded transition-colors">UTF-8</span>
+<span class="font-code-sm text-code-sm text-on-primary opacity-80 hover:bg-primary-container px-1 rounded transition-colors">JavaScript</span>
+<span class="font-code-sm text-code-sm text-on-primary opacity-80 hover:bg-primary-container px-1 rounded transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">sync</span> Sync
+            </span>
+</div>
+</footer>
+<script>
+        // Simple toggle interactions
+        document.querySelectorAll('.toggle-checkbox').forEach(toggle => {
+            toggle.addEventListener('change', (e) => {
+                const label = e.target.nextElementSibling;
+                if (e.target.checked) {
+                    label.style.backgroundColor = '#007ACC';
+                } else {
+                    label.style.backgroundColor = '#353535';
+                }
+            });
+        });
+    </script>
+</body></html>
